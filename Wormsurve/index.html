@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wormsurve | Worm Survival</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="home-link" href="#" id="homeBtn">HOME SCREEN</a>
+      <h1>WORMSURVE</h1>
+      <div class="topbar-spacer"></div>
+    </header>
+
+    <section class="game-layout">
+      <div class="board-frame">
+        <canvas id="gameCanvas" width="720" height="480"
+                aria-label="Wormsurve game arena"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-card">
+            <p class="eyebrow">QUEUE-BASED SURVIVAL GAME</p>
+            <h2 id="overlayTitle">Ready to survive?</h2>
+            <p id="overlayMessage">Eat the red balls, grow your worm, and avoid the walls.</p>
+            <button id="startBtn" class="primary-btn">START GAME</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="status-panel">
+        <div class="panel-heading">STATUS</div>
+        <div class="timer-box">
+          <span class="small-label">SURVIVAL TIME</span>
+          <strong id="timer">00:00</strong>
+        </div>
+
+        <div class="stat-row">
+          <span class="stat-icon food-icon"></span>
+          <span>Balls eaten</span>
+          <strong id="balls">0</strong>
+        </div>
+        <div class="stat-row">
+          <span class="stat-icon length-icon"></span>
+          <span>Worm length</span>
+          <strong id="length">5</strong>
+        </div>
+        <div class="stat-row">
+          <span class="stat-icon wall-icon"></span>
+          <span>Walls</span>
+          <strong id="walls">0</strong>
+        </div>
+
+        <div class="queue-section">
+          <h3>BODY QUEUE</h3>
+          <div class="queue-track" id="queueTrack"></div>
+          <div class="queue-labels"><span>FRONT<br><small>Oldest</small></span><span>REAR<br><small>Head</small></span></div>
+        </div>
+
+        <div class="rule-note">WALL HIT = LOSE OLDEST SEGMENT</div>
+
+        <div class="controls">
+          <button id="pauseBtn" class="secondary-btn" disabled>PAUSE</button>
+          <button id="restartBtn" class="secondary-btn">RESTART</button>
+        </div>
+        <p class="keyboard-help">Move: <b>Arrow Keys</b> or <b>W A S D</b><br>Pause: <b>Space</b></p>
+      </aside>
+    </section>
+
+    <footer>
+      <span>DSA ACTIVITY · QUEUE (FIFO)</span>
+      <span>Eat • Grow • Survive</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
